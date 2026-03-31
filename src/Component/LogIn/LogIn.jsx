@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../AuthContext/AuthContext';
 import { AnimatePresence, motion } from "motion/react"
 import { Bounce, toast, ToastContainer } from 'react-toastify';
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 
 const LogIn = () => {
   const {logInUser, setAuthtoast, authToast} = use(AuthContext)
@@ -10,6 +11,7 @@ const LogIn = () => {
   const location = useLocation()
   const [message, setMessage] = useState(null)
   const [animateKey, setAnimateKey] = useState(0)
+  const [showHide, setShowHide] = useState(true)
   
   
   
@@ -64,7 +66,7 @@ transition: Bounce,
   }
   }, [authToast])
   return (
-    <div className='md:px-80 px-2 h-screen mt-20'>
+    <div className='px-2 md:px-20 lg:px-80  h-screen mt-20'>
             
        <div className='bg-[#111114] md:p-10 p-4 rounded-2xl'>
           <h1 className="text-3xl font-bold text-center">LogIn Now!</h1>
@@ -73,7 +75,11 @@ transition: Bounce,
           <label>Email</label><br />
           <input type="email" name="email" placeholder="Email" className="input w-200 bg-black my-2 border-1 border-gray-600 w-full" required/><br />
           <label>Password</label><br />
-          <input type="password" name="password" placeholder="Password" className="input bg-black my-2 border-1 border-gray-600 w-full" required/><br />
+          <div className='relative'>
+                  <input type={showHide? 'password' : 'text'} name="password" placeholder="Password" className="input bg-black my-2 border-1 border-gray-600 w-full" required/>
+                <div onClick={()=>setShowHide(!showHide)} className='absolute right-5 top-4 cursor-pointer'>{showHide ? <FaEye size={22}/> : <FaEyeSlash size={22} />}</div>
+                </div>
+          <br />
           <Link to={'/ForgetPassword'}><p className='font-light text-sm text-orange-500 hover:link'>Forget Password?</p></Link>
           <input type="submit" value="Log In" className="btn w-full mt-3" />
         </form>
@@ -93,7 +99,7 @@ transition: Bounce,
         
         </div>  
 
-        <p className='font-light mt-4 pl-2 text-[14px]'>Aren't you interested in logging in ? Go to the  <Link to={'/'}><span className='text-orange-500'>Home page !</span></Link></p>
+        <p className='font-light my-4 pl-2 text-[14px]'>Aren't you interested in logging in ? Go to the  <Link to={'/'}><span className='text-orange-500'>Home page !</span></Link></p>
         <ToastContainer></ToastContainer>
       </div>
   );

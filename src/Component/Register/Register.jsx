@@ -3,6 +3,7 @@ import LogIn from '../LogIn/LogIn';
 import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../AuthContext/AuthContext';
 import { AnimatePresence, motion } from "motion/react"
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 
 
 const Register = () => {
@@ -10,6 +11,7 @@ const Register = () => {
   const navigate = useNavigate()
   const [message, setMessage] = useState('')
   const [animateKey, setAnimateKey] = useState(0)
+  const [showHide, setShowHide] = useState(true)
 
   const handleRegister =(e)=>{
     e.preventDefault()
@@ -66,7 +68,7 @@ const hasNumber = /[0-9]/;
 
 
     return (
-       <div className='md:px-80 px-2 h-screen mt-20'>
+       <div className='md:px-20 lg:px-80 px-2 h-screen mt-20'>
         
    <div className='bg-[#111114] p-4 md:p-10 rounded-2xl'>
       <h1 className="text-3xl font-bold text-center">Register Now!</h1>
@@ -77,9 +79,13 @@ const hasNumber = /[0-9]/;
       <label>PhotoURL</label><br />
       <input type="text" name="photoURL" placeholder="PhotoURL" className="input w-200 bg-black my-2 border-1 border-gray-600 w-full" required/><br />
       <label>Email</label><br />
-      <input type="email" name="email" placeholder="Email" className="input w-200 bg-black my-2 border-1 border-gray-600 w-full" required/><br />
+      <input type='email' name="email" placeholder="Email" className="input w-200 bg-black my-2 border-1 border-gray-600 w-full" required/><br />
       <label>Password</label><br />
-      <input type="password" name="password" placeholder="Password" className="input bg-black my-2 border-1 border-gray-600 w-full" required/><br />
+      <div className='relative'>
+        <input type={showHide? 'password' : 'text'} name="password" placeholder="Password" className="input bg-black my-2 border-1 border-gray-600 w-full" required/>
+      <div onClick={()=>setShowHide(!showHide)} className='absolute right-5 top-4 cursor-pointer'>{showHide ? <FaEye size={22}/> : <FaEyeSlash size={22} />}</div>
+      </div>
+      <br />
       <input type="submit" value="Register" className="btn w-full mt-3" />
     </form>
     <p className="mt-2 font-light text-sm flex gap-2">Already Have an Account? <Link to={'/login'}  className="text-orange-500 cursor-pointer">Log In</Link></p>
